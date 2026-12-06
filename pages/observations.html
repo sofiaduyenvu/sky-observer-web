@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Observations</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+<header>
+    <div class="header-top">
+        <img src="../images/logo.jpg" alt="Sky Observer Logo" class="logo">
+        <h1>Sky Observer</h1>
+    </div>
+    <nav>
+        <a href="../index.html">Home</a>
+        <a href="observations.html">View Observations</a>
+        <a href="add.html">Add Observation</a>
+        <a href="collection.html">My Collection</a>
+        <span id="auth-nav"></span>
+    </nav>
+</header>    
+
+<main>
+    <h1>All Observations</h1>
+
+    <div class="search-bar">
+        <input type="text" id="search-identifier" placeholder="Search by name...">
+        <input type="date" id="search-date-from" placeholder="From date">
+        <input type="date" id="search-date-to" placeholder="To date">
+        <input type="text" id="search-owner" placeholder="Search by owner...">
+        <button onclick="applyFilters()">Search</button>
+        <button onclick="clearFilters()">Clear</button>
+    </div>
+
+    <div class="container" id="list"></div>
+</main>
+
+<script src="../js/app.js"></script>
+<script>
+    loadObservations();
+    renderAuthNav();
+</script>
+
+</body>
+</html>

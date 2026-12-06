@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Observation — Sky Observer</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+<header>
+    <div class="header-top">
+        <img src="../images/logo.jpg" alt="Sky Observer Logo" class="logo">
+        <h1>Sky Observer</h1>
+    </div>
+    <nav>
+        <a href="../index.html">Home</a>
+        <a href="observations.html">View Observations</a>
+        <a href="add.html">Add Observation</a>
+        <a href="collection.html">My Collection</a>
+        <span id="auth-nav"></span>
+    </nav>
+</header>
+
+<main>
+    <h1>Edit Observation</h1>
+    <form class="add-form" onsubmit="saveEdit(event)">
+        <div>
+            <label>Observation Name</label>
+            <input type="text" id="name" required>
+        </div>
+        <div>
+            <label>Nickname</label>
+            <input type="text" id="nickname" required>
+        </div>
+        <div>
+            <label>Description</label>
+            <textarea id="desc" required></textarea>
+        </div>
+        <div>
+            <label>Right Ascension</label>
+            <input type="text" id="ra" required>
+        </div>
+        <div>
+            <label>Declination</label>
+            <input type="text" id="dec" required>
+        </div>
+        <div>
+            <label>Location Name</label>
+            <input type="text" id="locationName" required>
+        </div>
+        <div>
+            <label>Coordinates</label>
+            <input type="text" id="coords" required>
+        </div>
+        <div>
+            <label>Reason for modification</label>
+            <input type="text" id="editReason" placeholder="e.g. Corrected coordinates">
+        </div>
+        <button type="submit">Save Changes</button>
+    </form>
+</main>
+
+<script src="../js/app.js"></script>
+<script>
+    requireLogin();
+
+    // Load existing data into form
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("id");
+    const observations = JSON.parse(localStorage.getItem("observations")) || [];
+    const obs = observations.find(o => o.id === id);
+
+    document.getElementById("name").value = obs.name;
+    document.getElementById("nickname").value = obs.nickname;
+    document.getElementById("desc").value = obs.description;
+    document.getElementById("ra").value = obs.ra;
+    document.getElementById("dec").value = obs.dec;
+    document.getElementById("locationName").value = obs.locationName;
+    document.getElementById("coords").value = obs.coords;
+</script>
+<script>renderAuthNav();</script>
+
+</body>
+</html>

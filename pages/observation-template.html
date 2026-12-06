@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Observation Detail</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+<header>
+    <div class="header-top">
+        <img src="../images/logo.jpg" alt="Sky Observer Logo" class="logo">
+        <h1>Sky Observer</h1>
+    </div>
+    <nav>
+        <a href="../index.html">Home</a>
+        <a href="observations.html">View Observations</a>
+        <a href="add.html">Add Observation</a>
+        <a href="collection.html">My Collection</a>
+        <span id="auth-nav"></span>
+    </nav>
+</header>
+<main>
+<h1>Observation Details</h1>
+<div class="container" id="details"></div>
+<div id="comments-section"></div>
+</main>
+
+<script src="../js/app.js"></script>
+
+<script>
+    requireLogin();
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("id");
+
+    let observations = JSON.parse(localStorage.getItem("observations")) || [];
+
+    let obs = observations.find(o => o.id === id);
+    obs.views = (obs.views || 0) + 1;
+    localStorage.setItem("observations", JSON.stringify(observations));
+
+    const container = document.getElementById("details");
+
+    if (!obs) {
+        container.innerHTML = "<p>Observation not found.</p>";
+    } else {
+        container.innerHTML = `
+            <h2>${obs.name}</h2>
+
+            <p><strong>Nickname:</strong> ${obs.nickname}</p>
+
+            <p><strong>Description:</strong> ${obs.description}</p>
+
+            <p><strong>Right Ascension:</strong> ${obs.ra}</p>
+            <p><strong>Declination:</strong> ${obs.dec}</p>
+
+            <p><strong>Location Name:</strong> ${obs.locationName}</p>
+            <p><strong>Location Coordinates:</strong> ${obs.coords}</p>
+
+            <p><strong>Posted by:</strong> ${obs.user}</p>
+            <p><strong>Date:</strong> ${new Date(obs.date).toLocaleString()}</p>
+        `;
+    }
+
+    if (obs.modifiedAt) {
+    const modP = document.createElement("p");
+    const modDate = new Date(obs.modifiedAt).toLocaleString();
+    const reason = obs.modifiedReason ? ` — Reason: ${obs.modifiedReason}` : "";
+    modP.innerHTML = `<b>Last modified:</b> ${modDate}${reason}`;
+    container.appendChild(modP);
+    }
+    loadComments(id);
+</script>
+<script>renderAuthNav();</script>
+</body>
+</html>

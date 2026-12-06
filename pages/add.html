@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Observation — Sky Observer</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+<header>
+    <div class="header-top">
+        <img src="../images/logo.jpg" alt="Sky Observer Logo" class="logo">
+        <h1>Sky Observer</h1>
+    </div>
+    <nav>
+        <a href="../index.html">Home</a>
+        <a href="observations.html">View Observations</a>
+        <a href="add.html">Add Observation</a>
+        <a href="collection.html">My Collection</a>
+        <span id="auth-nav"></span>
+    </nav>
+</header>
+
+<main>
+<h1>Add New Observation</h1>
+
+<form class="add-form" onsubmit="addObservation(event)">
+    <div>
+        <label for="name">Observation Name</label>
+        <input type="text" id="name" required>
+        <p class="hint">e.g. Andromeda Galaxy</p>
+    </div>
+
+    <div>
+        <label for="nickname">Nickname</label>
+        <input type="text" id="nickname" required>
+        <p class="hint">e.g. ABC123</p>
+    </div>
+
+    <div>
+        <label for="desc">Description</label>
+        <textarea id="desc" required></textarea>
+        <p class="hint">e.g. Faint oval glow visible with naked eye</p>
+    </div>
+
+    <div>
+        <label for="ra">Right Ascension</label>
+        <input type="text" id="ra" required>
+        <p class="hint">e.g. 00h 42m 44s</p>
+    </div>
+
+    <div>
+        <label for="dec">Declination</label>
+        <input type="text" id="dec" required>
+        <p class="hint">e.g. +41° 16′ 09″</p>
+    </div>
+
+    <div>
+        <label for="locationName">Location Name</label>
+        <input type="text" id="locationName" required>
+        <p class="hint">e.g. Helsinki</p>
+    </div>
+
+    <div>
+        <label for="coords">Coordinates</label>
+        <input type="text" id="coords" required>
+        <p class="hint">e.g. 36.1069° N, 112.1129° W</p>
+    </div>
+
+    <button type="submit">Submit Observation</button>
+</form>
+</main>
+
+<script src="../js/app.js"></script>
+<script>requireLogin();</script>
+<script>renderAuthNav();</script>
+</body>
+</html>
