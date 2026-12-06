@@ -2,7 +2,7 @@
 
 Course project, Programming 4, University of Oulu (2026)
 
-A web app for recording and exploring astronomical observations.
+A web app for recording and exploring astronomical observations
 
 ## Features
 - Register and log in (the site cannot be used without logging in)
